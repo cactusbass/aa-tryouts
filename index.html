@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>AA Tryout Evals 2026</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    * { -webkit-tap-highlight-color: transparent; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const PLAYERS = [{"id": 151, "first": "Maxwell", "last": "Armstrong", "group": "B22", "seenBy": "AA-AAA", "team2025": "Rangers", "school": "Crocker Highlands Elementary", "age": "LL-9", "coachKid": true}, {"id": 152, "first": "Isaac", "last": "Bowman", "group": "B22", "seenBy": "AA-AAA", "team2025": "Padres", "school": "Redwood Heights Elementary", "age": "LL-10", "coachKid": false}, {"id": 153, "first": "Camden", "last": "Comte", "group": "B22", "seenBy": "AA-AAA", "team2025": "Angels", "school": "Joaquin Miller Elementary", "age": "LL-10", "coachKid": false}, {"id": 154, "first": "Kai", "last": "Correia", "group": "B22", "seenBy": "AA-AAA", "team2025": "Angels", "school": "Crocker Highlands Elementary", "age": "LL-10", "coachKid": true}, {"id": 155, "first": "Novi", "last": "Costa", "group": "B22", "seenBy": "AA-AAA", "team2025": "Rockies", "school": "Chabot Elementary", "age": "LL-10", "coachKid": false}, {"id": 156, "first": "Emerson", "last": "Davis", "group": "B22", "seenBy": "AA-AAA", "team2025": "Pirates", "school": "Redwood Heights Elementary", "age": "LL-10", "coachKid": false}, {"id": 157, "first": "Reid", "last": "Dunlap", "group": "B22", "seenBy": "AA-AAA", "team2025": "Blue Jays", "school": "Sequoia Elementary", "age": "LL-10", "coachKid": false}, {"id": 158, "first": "Samuel", "last": "Erspamer", "group": "B22", "seenBy": "AA-AAA", "team2025": "Padres", "school": "Glenview Elementary", "age": "LL-10", "coachKid": true}, {"id": 159, "first": "Leo", "last": "Gast", "group": "B22", "seenBy": "AA-AAA", "team2025": "DBacks", "school": "Sequoia Elementary", "age": "LL-10", "coachKid": false}, {"id": 160, "first": "Diego", "last": "Gonzalez", "group": "B22", "seenBy": "AA-AAA", "team2025": "Giants", "school": "Redwood Heights Elementary", "age": "LL-10", "coachKid": false}, {"id": 161, "first": "Tau", "last": "Gregory", "group": "B22", "seenBy": "AA-AAA", "team2025": "Rockies", "school": "Chabot Elementary", "age": "LL-10", "coachKid": false}, {"id": 162, "first": "Kai", "last": "Hashitaka", "group": "B22", "seenBy": "AA-AAA", "team2025": "Pirates", "school": "Sequoia Elementary", "age": "LL-10", "coachKid": false}, {"id": 163, "first": "Sylvester", "last": "Herrick", "group": "B22", "seenBy": "AA-AAA", "team2025": "Padres", "school": "Glenview Elementary", "age": "LL-10", "coachKid": true}, {"id": 164, "first": "Harrison", "last": "Horn", "group": "B22", "seenBy": "AA-AAA", "team2025": "Giants", "school": "Crocker Highlands Elementary", "age": "LL-10", "coachKid": true}, {"id": 165, "first": "Winston", "last": "Hoyle", "group": "B22", "seenBy": "AA-AAA", "team2025": "Brewers", "school": "Beach Elementary", "age": "LL-10", "coachKid": false}, {"id": 166, "first": "Porter", "last": "McGowan", "group": "B22", "seenBy": "AA-AAA", "team2025": "Brewers", "school": "Bella Vista Elementary", "age": "LL-11", "coachKid": false}, {"id": 167, "first": "Jasper", "last": "McGowan", "group": "B22", "seenBy": "AA-AAA", "team2025": "Brewers", "school": "Bella Vista Elementary", "age": "LL-11", "coachKid": false}, {"id": 168, "first": "Griffin", "last": "Bosin", "group": "B23", "seenBy": "AA-AAA", "team2025": "Rockies", "school": "Crocker Highlands Elementary", "age": "LL-10", "coachKid": false}, {"id": 169, "first": "Zeus", "last": "Jacquez", "group": "B23", "seenBy": "AA-AAA", "team2025": "DBacks", "school": "Montclair Elementary", "age": "LL-10", "coachKid": false}, {"id": 170, "first": "Lucas", "last": "Kanka", "group": "B23", "seenBy": "AA-AAA", "team2025": "Orioles", "school": "Redwood Day", "age": "LL-10", "coachKid": false}, {"id": 171, "first": "Theo", "last": "Keegan", "group": "B23", "seenBy": "AA-AAA", "team2025": "Giants", "school": "Chabot Elementary", "age": "LL-10", "coachKid": false}, {"id": 172, "first": "John", "last": "Klein", "group": "B23", "seenBy": "AA-AAA", "team2025": "Padres", "school": "Other/None of the Above", "age": "LL-10", "coachKid": false}, {"id": 173, "first": "Gus", "last": "Knecht", "group": "B23", "seenBy": "AA-AAA", "team2025": "Pirates", "school": "Glenview Elementary", "age": "LL-10", "coachKid": true}, {"id": 174, "first": "Maxton", "last": "Kopman", "group": "B23", "seenBy": "AA-AAA", "team2025": "Brewers", "school": "Redwood Day", "age": "LL-10", "coachKid": false}, {"id": 175, "first": "Kieran", "last": "Kotiya", "group": "B23", "seenBy": "AA-AAA", "team2025": "Brewers", "school": "Redwood Day", "age": "LL-10", "coachKid": false}, {"id": 176, "first": "Lewin", "last": "LaFranchi", "group": "B23", "seenBy": "AA-AAA", "team2025": "Blue Jays", "school": "Malcolm X Elementary", "age": "LL-10", "coachKid": false}, {"id": 177, "first": "Elliott", "last": "Lastra", "group": "B23", "seenBy": "AA-AAA", "team2025": "Pirates", "school": "Crocker Highlands Elementary", "age": "LL-10", "coachKid": true}, {"id": 178, "first": "Oscar", "last": "Mason", "group": "B23", "seenBy": "AA-AAA", "team2025": "Blue Jays", "school": "Bentley School Hiller", "age": "LL-10", "coachKid": false}, {"id": 179, "first": "Gerrit", "last": "Merx", "group": "B23", "seenBy": "AA-AAA", "team2025": "DBacks", "school": "Joaquin Miller Elementary", "age": "LL-10", "coachKid": false}, {"id": 180, "first": "Vico", "last": "MICHEL", "group": "B23", "seenBy": "AA-AAA", "team2025": "Pirates", "school": "Sequoia Elementary", "age": "LL-10", "coachKid": false}, {"id": 181, "first": "Leif", "last": "Moe", "group": "B23", "seenBy": "AA-AAA", "team2025": "Blue Jays", "school": "Bentley School Hiller", "age": "LL-10", "coachKid": false}, {"id": 182, "first": "Grady", "last": "Chiv", "group": "B24", "seenBy": "AA-AAA", "team2025": "Giants", "school": "Crocker Highlands Elementary", "age": "LL-10", "coachKid": true}, {"id": 183, "first": "Bennett", "last": "Chiv", "group": "B24", "seenBy": "AA-AAA", "team2025": "Giants", "school": "Crocker Highlands Elementary", "age": "LL-10", "coachKid": true}, {"id": 184, "first": "Avery", "last": "Moriarty", "group": "B24", "seenBy": "AA-AAA", "team2025": "DBacks", "school": "Chabot Elementary", "age": "LL-10", "coachKid": false}, {"id": 185, "first": "Oliver", "last": "Pudoff", "group": "B24", "seenBy": "AA-AAA", "team2025": "Brewers", "school": "Glenview Elementary", "age": "LL-10", "coachKid": true}, {"id": 186, "first": "Zander", "last": "Sanchez", "group": "B24", "seenBy": "AA-AAA", "team2025": "DBacks", "school": "Sequoia Elementary", "age": "LL-10", "coachKid": false}, {"id": 187, "first": "Leo", "last": "Schlosberg", "group": "B24", "seenBy": "AA-AAA", "team2025": "Orioles", "school": "Redwood Day", "age": "LL-10", "coachKid": false}, {"id": 188, "first": "Wilder", "last": "Simonetta", "group": "B24", "seenBy": "AA-AAA", "team2025": "Padres", "school": "Glenview Elementary", "age": "LL-10", "coachKid": false}, {"id": 189, "first": "Emmett", "last": "Stout", "group": "B24", "seenBy": "AA-AAA", "team2025": "Angels", "school": "St Paul's Episcopal", "age": "LL-10", "coachKid": false}, {"id": 190, "first": "Sutro", "last": "Straus", "group": "B24", "seenBy": "AA-AAA", "team2025": "Orioles", "school": "Glenview Elementary", "age": "LL-10", "coachKid": false}, {"id": 191, "first": "Clifford", "last": "Suczynski-Smith", "group": "B24", "seenBy": "AA-AAA", "team2025": "Rockies", "school": "Chabot Elementary", "age": "LL-10", "coachKid": false}, {"id": 192, "first": "Chester", "last": "Suczynski-Smith", "group": "B24", "seenBy": "AA-AAA", "team2025": "Rockies", "school": "Chabot Elementary", "age": "LL-10", "coachKid": false}, {"id": 193, "first": "Jonah", "last": "Tachiki", "group": "B24", "seenBy": "AA-AAA", "team2025": "Pirates", "school": "Sequoia Elementary", "age": "LL-10", "coachKid": false}, {"id": 194, "first": "Yahya", "last": "Baker", "group": "B25", "seenBy": "AA-AAA", "team2025": "Orioles", "school": "Other/None of the Above", "age": "LL-10", "coachKid": false}, {"id": 195, "first": "Reed", "last": "Baron", "group": "B25", "seenBy": "AA-AAA", "team2025": "Angels", "school": "Chabot Elementary", "age": "LL-9", "coachKid": true}, {"id": 196, "first": "Caden", "last": "Carter", "group": "B25", "seenBy": "AA-AAA", "team2025": "Beverage", "school": "Aurora School", "age": "LL-10", "coachKid": false}, {"id": 197, "first": "Theodore", "last": "Edelstein", "group": "B25", "seenBy": "AA-AAA", "team2025": "Quandt", "school": "St Paul's Episcopal", "age": "LL-10", "coachKid": false}, {"id": 198, "first": "TaeMinh", "last": "Kwon Miller", "group": "B25", "seenBy": "AA-AAA", "team2025": "Mets", "school": "Melrose Leadership Academy", "age": "LL-10", "coachKid": false}, {"id": 199, "first": "Otto", "last": "Romito", "group": "B25", "seenBy": "AA-AAA", "team2025": "Angels", "school": "Thornhill Elementary", "age": "LL-9", "coachKid": true}, {"id": 200, "first": "Santiago", "last": "Westbury", "group": "B25", "seenBy": "AA-AAA", "team2025": "Pirates", "school": "Glenview Elementary", "age": "LL-10", "coachKid": false}, {"id": 201, "first": "Hank", "last": "Wildman", "group": "B25", "seenBy": "AA-AAA", "team2025": "Pirates", "school": "Malcolm X Elementary", "age": "LL-10", "coachKid": false}, {"id": 202, "first": "Nino", "last": "Wise", "group": "B25", "seenBy": "AA-AAA", "team2025": "Rockies", "school": "Glenview Elementary", "age": "LL-10", "coachKid": false}, {"id": 203, "first": "Asa", "last": "Wroe", "group": "B25", "seenBy": "AA-AAA", "team2025": "Blue Jays", "school": "Chabot Elementary", "age": "LL-9", "coachKid": false}, {"id": 204, "first": "Ellis", "last": "Albanese", "group": "B26", "seenBy": "AA-AAA", "team2025": "Tigers", "school": "Yu Ming Charter", "age": "LL-10", "coachKid": false}, {"id": 205, "first": "Conor", "last": "Delaney", "group": "B26", "seenBy": "AA-AAA", "team2025": "Cubs", "school": "Sequoia Elementary", "age": "LL-10", "coachKid": false}, {"id": 206, "first": "Hugh", "last": "Dennis", "group": "B26", "seenBy": "AA-AAA", "team2025": "Tigers", "school": "Yu Ming Charter", "age": "LL-10", "coachKid": false}, {"id": 207, "first": "Cypress", "last": "Feltini", "group": "B26", "seenBy": "AA-AAA", "team2025": "Cubs", "school": "Malcolm X Elementary", "age": "LL-10", "coachKid": false}, {"id": 208, "first": "Meru", "last": "Haley", "group": "B26", "seenBy": "AA-AAA", "team2025": "Tigers", "school": "Yu Ming Charter", "age": "LL-10", "coachKid": false}, {"id": 209, "first": "Andrew", "last": "Halliday", "group": "B26", "seenBy": "AA-AAA", "team2025": "Blue Jays", "school": "Chabot Elementary", "age": "LL-10", "coachKid": false}, {"id": 210, "first": "Edward", "last": "Henderson", "group": "B26", "seenBy": "AA-AAA", "team2025": "White Sox", "school": "Emerson Elementary (Berkeley)", "age": "LL-10", "coachKid": false}, {"id": 211, "first": "Delonzo", "last": "Logan", "group": "B26", "seenBy": "AA-AAA", "team2025": "Beverage", "school": "Anna Yates Elementary", "age": "LL-9", "coachKid": false}, {"id": 212, "first": "James", "last": "Missoup", "group": "B26", "seenBy": "AA-AAA", "team2025": "Tonsing", "school": "Other/None of the Above", "age": "LL-9", "coachKid": false}, {"id": 213, "first": "Rye", "last": "Mosen", "group": "B26", "seenBy": "AA-AAA", "team2025": "Red Sox", "school": "Other/None of the Above", "age": "LL-10", "coachKid": false}, {"id": 214, "first": "George", "last": "Nolda", "group": "B26", "seenBy": "AA-AAA", "team2025": "Cubs", "school": "Joaquin Miller Elementary", "age": "LL-10", "coachKid": false}, {"id": 215, "first": "Mateo", "last": "Sanchez", "group": "B26", "seenBy": "AA-AAA", "team2025": "Mets", "school": "Melrose Leadership Academy", "age": "LL-10", "coachKid": false}, {"id": 216, "first": "Angelo", "last": "Sweeney", "group": "B26", "seenBy": "AA-AAA", "team2025": "Stout", "school": "Malcolm X Elementary", "age": "LL-10", "coachKid": false}, {"id": 217, "first": "Aiden", "last": "Arambula", "group": "B27", "seenBy": "AA-AAA", "team2025": "", "school": "Other/None of the Above", "age": "LL-10", "coachKid": false}, {"id": 218, "first": "Isidro Gabino", "last": "Arechiga Pacheco", "group": "B27", "seenBy": "AA-AAA", "team2025": "", "school": "International Community School", "age": "LL-10", "coachKid": false}, {"id": 219, "first": "Joaquin", "last": "Bagaason", "group": "B27", "seenBy": "AA-AAA", "team2025": "", "school": "Joaquin Miller Elementary", "age": "LL-10", "coachKid": false}, {"id": 220, "first": "Ilyas", "last": "Baker", "group": "B27", "seenBy": "AA-AAA", "team2025": "Red Sox", "school": "Other/None of the Above", "age": "LL-9", "coachKid": false}, {"id": 221, "first": "Nathan", "last": "Chavez", "group": "B27", "seenBy": "AA-AAA", "team2025": "", "school": "Manzanita SEED", "age": "LL-10", "coachKid": false}, {"id": 222, "first": "Lyons", "last": "Gillespie", "group": "B27", "seenBy": "AA-AAA", "team2025": "", "school": "Crocker Highlands Elementary", "age": "LL-10", "coachKid": false}, {"id": 223, "first": "Daniel", "last": "Johnson Jr", "group": "B27", "seenBy": "AA-AAA", "team2025": "", "school": "Other/None of the Above", "age": "LL-10", "coachKid": false}, {"id": 224, "first": "Quincy", "last": "Lodge", "group": "B27", "seenBy": "AA-AAA", "team2025": "", "school": "Joaquin Miller Elementary", "age": "LL-10", "coachKid": false}, {"id": 225, "first": "Owen", "last": "Suliga", "group": "B27", "seenBy": "AA-AAA", "team2025": "", "school": "Chabot Elementary", "age": "LL-10", "coachKid": false}, {"id": 226, "first": "Yonatan", "last": "Tucker", "group": "B27", "seenBy": "AA-AAA", "team2025": "Rays", "school": "Berkwood Hedge", "age": "LL-10", "coachKid": false}, {"id": 227, "first": "River", "last": "Urruchua", "group": "B27", "seenBy": "AA-AAA", "team2025": "Red Sox", "school": "Park Day", "age": "LL-10", "coachKid": false}, {"id": 228, "first": "Cameron", "last": "Wang", "group": "B27", "seenBy": "AA-AAA", "team2025": "Tigers", "school": "Yu Ming Charter", "age": "LL-10", "coachKid": false}, {"id": 229, "first": "Matisse", "last": "Weiss", "group": "B27", "seenBy": "AA-AAA", "team2025": "Cubs", "school": "Escuela Bilingue Internacional", "age": "LL-10", "coachKid": false}, {"id": 230, "first": "Eyal", "last": "Zuk-Castrechini", "group": "B27", "seenBy": "AA-AAA", "team2025": "Red Sox", "school": "Emerson Elementary (Oakland)", "age": "LL-10", "coachKid": false}, {"id": 231, "first": "Caden", "last": "Anderson", "group": "B28", "seenBy": "AA-AAA", "team2025": "Blue Jays", "school": "Chabot Elementary", "age": "LL-9", "coachKid": true}, {"id": 232, "first": "Cornelius", "last": "Anderson", "group": "B28", "seenBy": "AA-AAA", "team2025": "Dbacks", "school": "Manzanita SEED", "age": "LL-9", "coachKid": false}, {"id": 233, "first": "Kas", "last": "Farivar", "group": "B28", "seenBy": "AA-AAA", "team2025": "Stout", "school": "Glenview Elementary", "age": "LL-8", "coachKid": false}, {"id": 234, "first": "Sean", "last": "Glenn", "group": "B28", "seenBy": "AA-AAA", "team2025": "Red Sox", "school": "St. Theresa Catholic", "age": "LL-9", "coachKid": false}, {"id": 235, "first": "Akiva", "last": "Gold", "group": "B28", "seenBy": "AA-AAA", "team2025": "Angels", "school": "Other/None of the Above", "age": "LL-8", "coachKid": false}, {"id": 236, "first": "Morgan", "last": "Good Jackson", "group": "B28", "seenBy": "AA-AAA", "team2025": "Brewers", "school": "Redwood Heights Elementary", "age": "LL-9", "coachKid": true}, {"id": 237, "first": "Kai", "last": "Gregory", "group": "B28", "seenBy": "AA-AAA", "team2025": "Pirates", "school": "Chabot Elementary", "age": "LL-8", "coachKid": false}, {"id": 238, "first": "Connor", "last": "Moe", "group": "B28", "seenBy": "AA-AAA", "team2025": "Quandt", "school": "Hillcrest Elementary", "age": "LL-8", "coachKid": false}, {"id": 239, "first": "Clark", "last": "Morrison", "group": "B28", "seenBy": "AA-AAA", "team2025": "Kimner", "school": "Sequoia Elementary", "age": "LL-9", "coachKid": false}, {"id": 240, "first": "Leonardo", "last": "Perez", "group": "B28", "seenBy": "AA-AAA", "team2025": "Tigers", "school": "Melrose Leadership Academy", "age": "LL-8", "coachKid": false}, {"id": 241, "first": "Adrian", "last": "Reynoso", "group": "B28", "seenBy": "AA-AAA", "team2025": "Mets", "school": "Melrose Leadership Academy", "age": "LL-10", "coachKid": false}, {"id": 242, "first": "Connor", "last": "Schlesinger", "group": "B28", "seenBy": "AA-AAA", "team2025": "White Sox", "school": "St Paul's Episcopal", "age": "LL-10", "coachKid": false}, {"id": 243, "first": "Orion", "last": "Whillock", "group": "B28", "seenBy": "AA-AAA", "team2025": "Quandt", "school": "Other/None of the Above", "age": "LL-9", "coachKid": false}, {"id": 244, "first": "Asa", "last": "Bald", "group": "B29", "seenBy": "AA-AAA", "team2025": "Blue Jays", "school": "Chabot Elementary", "age": "LL-10", "coachKid": false}, {"id": 245, "first": "Lexington", "last": "Baldridge", "group": "B29", "seenBy": "AA-AAA", "team2025": "Blue Jays", "school": "Other/None of the Above", "age": "LL-10", "coachKid": false}, {"id": 246, "first": "Noah", "last": "Blumross-Owens", "group": "B29", "seenBy": "AA-AAA", "team2025": "Padres", "school": "Glenview Elementary", "age": "LL-10", "coachKid": false}, {"id": 247, "first": "Greyson", "last": "Bond", "group": "B29", "seenBy": "AA-AAA", "team2025": "Orioles", "school": "St. Theresa Catholic", "age": "LL-10", "coachKid": false}, {"id": 248, "first": "George", "last": "Brown", "group": "B29", "seenBy": "AA-AAA", "team2025": "Rockies", "school": "Peralta Elementary", "age": "LL-10", "coachKid": false}, {"id": 249, "first": "Noah", "last": "Casal", "group": "B29", "seenBy": "AA-AAA", "team2025": "DBacks", "school": "Yu Ming Charter", "age": "LL-10", "coachKid": false}, {"id": 250, "first": "Kanta", "last": "Celotto-kawasaki", "group": "B29", "seenBy": "AA-AAA", "team2025": "DBacks", "school": "Malcolm X Elementary", "age": "LL-10", "coachKid": false}, {"id": 251, "first": "Andrew", "last": "Coleman", "group": "B29", "seenBy": "AA-AAA", "team2025": "Orioles", "school": "Chabot Elementary", "age": "LL-10", "coachKid": false}, {"id": 252, "first": "robert o", "last": "collier", "group": "B29", "seenBy": "AA-AAA", "team2025": "Angels", "school": "Thornhill Elementary", "age": "LL-10", "coachKid": false}, {"id": 253, "first": "Gabriel", "last": "Fisher", "group": "B29", "seenBy": "AA-AAA", "team2025": "Giants", "school": "Redwood Heights Elementary", "age": "LL-10", "coachKid": false}, {"id": 1, "first": "Jude", "last": "Bassin", "group": "B30", "seenBy": "AA", "team2025": "Yankees", "school": "Malcolm X Elementary", "age": "LL-9", "coachKid": true}, {"id": 2, "first": "Kyle", "last": "Blanchard", "group": "B30", "seenBy": "AA", "team2025": "Mets", "school": "Melrose Leadership Academy", "age": "LL-9", "coachKid": true}, {"id": 3, "first": "Marshall", "last": "Brown", "group": "B30", "seenBy": "AA", "team2025": "Rangers", "school": "Crocker Highlands Elementary", "age": "LL-9", "coachKid": false}, {"id": 4, "first": "Sacha", "last": "Browne-Helmle", "group": "B30", "seenBy": "AA", "team2025": "Yankees", "school": "Malcolm X Elementary", "age": "LL-9", "coachKid": false}, {"id": 5, "first": "Jackson", "last": "Buisson", "group": "B30", "seenBy": "AA", "team2025": "Giants", "school": "Glenview Elementary", "age": "LL-9", "coachKid": false}, {"id": 6, "first": "Cole", "last": "Campbell", "group": "B30", "seenBy": "AA", "team2025": "Pirates", "school": "Hillcrest Elementary", "age": "LL-9", "coachKid": false}, {"id": 7, "first": "Jack", "last": "Ciungan", "group": "B30", "seenBy": "AA", "team2025": "Cubs", "school": "Joaquin Miller Elementary", "age": "LL-9", "coachKid": false}, {"id": 8, "first": "Steven", "last": "Cox", "group": "B30", "seenBy": "AA", "team2025": "Pirates", "school": "Other/None of the Above", "age": "LL-9", "coachKid": false}, {"id": 9, "first": "Austin", "last": "Cupido", "group": "B30", "seenBy": "AA", "team2025": "Rangers", "school": "Crocker Highlands Elementary", "age": "LL-9", "coachKid": false}, {"id": 10, "first": "Emerson", "last": "DeLacy", "group": "B30", "seenBy": "AA", "team2025": "Rockies", "school": "Thornhill Elementary", "age": "LL-9", "coachKid": false}, {"id": 11, "first": "Otis", "last": "Dondanville", "group": "B31", "seenBy": "AA", "team2025": "Yankees", "school": "Sankofa Elementary", "age": "LL-9", "coachKid": true}, {"id": 12, "first": "Cole", "last": "Fortson", "group": "B31", "seenBy": "AA", "team2025": "White Sox", "school": "St Paul's Episcopal", "age": "LL-9", "coachKid": false}, {"id": 13, "first": "John", "last": "Francis", "group": "B31", "seenBy": "AA", "team2025": "Yankees", "school": "Malcolm X Elementary", "age": "LL-9", "coachKid": false}, {"id": 14, "first": "Corey", "last": "Froehlich", "group": "B31", "seenBy": "AA", "team2025": "Giants", "school": "Glenview Elementary", "age": "LL-9", "coachKid": false}, {"id": 15, "first": "Nolan", "last": "Gallo", "group": "B31", "seenBy": "AA", "team2025": "Pirates", "school": "Hillcrest Elementary", "age": "LL-9", "coachKid": false}, {"id": 16, "first": "KAL", "last": "GIRMA", "group": "B31", "seenBy": "AA", "team2025": "Blue Jays", "school": "Chabot Elementary", "age": "LL-9", "coachKid": false}, {"id": 17, "first": "Zebulon", "last": "Gould", "group": "B31", "seenBy": "AA", "team2025": "Pirates", "school": "Hillcrest Elementary", "age": "LL-9", "coachKid": false}, {"id": 18, "first": "Bennett", "last": "Gustafson", "group": "B31", "seenBy": "AA", "team2025": "Rockies", "school": "Thornhill Elementary", "age": "LL-9", "coachKid": false}, {"id": 19, "first": "Gideon", "last": "Hall", "group": "B31", "seenBy": "AA", "team2025": "Blue Jays", "school": "Chabot Elementary", "age": "LL-9", "coachKid": true}, {"id": 20, "first": "Patrick", "last": "Hoelen", "group": "B31", "seenBy": "AA", "team2025": "Yankees", "school": "Malcolm X Elementary", "age": "LL-9", "coachKid": false}, {"id": 21, "first": "Henry", "last": "Irvin", "group": "B32", "seenBy": "AA", "team2025": "Pirates", "school": "Hillcrest Elementary", "age": "LL-9", "coachKid": false}, {"id": 22, "first": "Paxton", "last": "Jones-Knoeck", "group": "B32", "seenBy": "AA", "team2025": "Mets", "school": "Melrose Leadership Academy", "age": "LL-9", "coachKid": true}, {"id": 23, "first": "Alexandros", "last": "Kelly", "group": "B32", "seenBy": "AA", "team2025": "Orioles", "school": "Park Day", "age": "LL-9", "coachKid": false}, {"id": 24, "first": "Quincy", "last": "Kimner", "group": "B32", "seenBy": "AA", "team2025": "Rockies", "school": "Thornhill Elementary", "age": "LL-9", "coachKid": true}, {"id": 25, "first": "Thomas", "last": "Lantner", "group": "B32", "seenBy": "AA", "team2025": "Yankees", "school": "Emerson Elementary (Berkeley)", "age": "LL-9", "coachKid": false}, {"id": 26, "first": "Nolan", "last": "Lopez", "group": "B32", "seenBy": "AA", "team2025": "Rockies", "school": "Thornhill Elementary", "age": "LL-9", "coachKid": true}, {"id": 27, "first": "Aayan", "last": "Malhotra", "group": "B32", "seenBy": "AA", "team2025": "Rockies", "school": "Thornhill Elementary", "age": "LL-9", "coachKid": false}, {"id": 28, "first": "Leandro", "last": "Marottolo", "group": "B32", "seenBy": "AA", "team2025": "Giants", "school": "Other/None of the Above", "age": "LL-9", "coachKid": false}, {"id": 29, "first": "Charlie", "last": "Maschmeyer", "group": "B32", "seenBy": "AA", "team2025": "Yankees", "school": "Malcolm X Elementary", "age": "LL-9", "coachKid": false}, {"id": 30, "first": "Carter", "last": "Mays", "group": "B33", "seenBy": "AA", "team2025": "Giants", "school": "Glenview Elementary", "age": "LL-9", "coachKid": false}, {"id": 31, "first": "Jameson", "last": "McFann", "group": "B33", "seenBy": "AA", "team2025": "Pirates", "school": "Hillcrest Elementary", "age": "LL-9", "coachKid": true}, {"id": 32, "first": "Theodore", "last": "McLoughlin", "group": "B33", "seenBy": "AA", "team2025": "Pirates", "school": "Hillcrest Elementary", "age": "LL-9", "coachKid": false}, {"id": 33, "first": "Zeke", "last": "Meltzer", "group": "B33", "seenBy": "AA", "team2025": "Rays", "school": "John Muir Elementary", "age": "LL-9", "coachKid": false}, {"id": 34, "first": "Elan", "last": "Meyer", "group": "B33", "seenBy": "AA", "team2025": "Giants", "school": "Montclair Elementary", "age": "LL-9", "coachKid": false}, {"id": 35, "first": "Aazim", "last": "Nelson", "group": "B33", "seenBy": "AA", "team2025": "Red Sox", "school": "Aurora School", "age": "LL-9", "coachKid": false}, {"id": 36, "first": "Theodore", "last": "Parker", "group": "B33", "seenBy": "AA", "team2025": "Orioles", "school": "Cleveland Elementary", "age": "LL-9", "coachKid": false}, {"id": 37, "first": "Isaiah", "last": "Pasternack", "group": "B33", "seenBy": "AA", "team2025": "Pirates", "school": "Hillcrest Elementary", "age": "LL-9", "coachKid": false}, {"id": 38, "first": "Wesley", "last": "Perrin", "group": "B33", "seenBy": "AA", "team2025": "Blue Jays", "school": "Chabot Elementary", "age": "LL-9", "coachKid": false}, {"id": 39, "first": "Brady", "last": "Quandt", "group": "B33", "seenBy": "AA", "team2025": "White Sox", "school": "St Paul's Episcopal", "age": "LL-9", "coachKid": true}, {"id": 40, "first": "Wallace", "last": "Rosenberger", "group": "B33", "seenBy": "AA", "team2025": "Pirates", "school": "Hillcrest Elementary", "age": "LL-9", "coachKid": false}, {"id": 41, "first": "Thomas", "last": "Compagnone", "group": "B34", "seenBy": "AA", "team2025": "Angels", "school": "Peralta Elementary", "age": "LL-9", "coachKid": false}, {"id": 42, "first": "Rosie", "last": "McFaull", "group": "B34", "seenBy": "AA", "team2025": "Angels", "school": "Other/None of the Above", "age": "LL-10", "coachKid": false}, {"id": 43, "first": "Eli", "last": "Sansani", "group": "B34", "seenBy": "AA", "team2025": "Giants", "school": "Montclair Elementary", "age": "LL-9", "coachKid": false}, {"id": 44, "first": "Gerry", "last": "Serpa", "group": "B34", "seenBy": "AA", "team2025": "Rockies", "school": "Thornhill Elementary", "age": "LL-9", "coachKid": true}, {"id": 45, "first": "Mikai", "last": "Shaw", "group": "B34", "seenBy": "AA", "team2025": "White Sox", "school": "St Paul's Episcopal", "age": "LL-9", "coachKid": false}, {"id": 46, "first": "Nolan", "last": "Valley", "group": "B34", "seenBy": "AA", "team2025": "Rays", "school": "John Muir Elementary", "age": "LL-9", "coachKid": false}, {"id": 47, "first": "Tyler", "last": "White", "group": "B34", "seenBy": "AA", "team2025": "Pirates", "school": "Hillcrest Elementary", "age": "LL-9", "coachKid": false}, {"id": 48, "first": "Austin", "last": "Williams", "group": "B34", "seenBy": "AA", "team2025": "Yankees", "school": "Peralta Elementary", "age": "LL-9", "coachKid": false}, {"id": 49, "first": "Theo", "last": "Yolland", "group": "B34", "seenBy": "AA", "team2025": "Rockies", "school": "Thornhill Elementary", "age": "LL-9", "coachKid": false}, {"id": 50, "first": "WELLS", "last": "Anderson", "group": "B35", "seenBy": "AA", "team2025": "Rangers", "school": "Crocker Highlands Elementary", "age": "LL-9", "coachKid": false}, {"id": 51, "first": "Rickie", "last": "Campbell", "group": "B35", "seenBy": "AA", "team2025": "", "school": "Joaquin Miller Elementary", "age": "LL-10", "coachKid": false}, {"id": 52, "first": "Tokala", "last": "Fisher", "group": "B35", "seenBy": "AA", "team2025": "", "school": "Peralta Elementary", "age": "LL-10", "coachKid": false}, {"id": 53, "first": "Leela", "last": "Grathwohl", "group": "B35", "seenBy": "AA", "team2025": "Mets", "school": "Longfellow Middle", "age": "LL-9", "coachKid": false}, {"id": 54, "first": "David", "last": "Madsen", "group": "B35", "seenBy": "AA", "team2025": "Mets", "school": "Emerson Elementary (Oakland)", "age": "LL-9", "coachKid": false}, {"id": 55, "first": "Walter", "last": "Ota", "group": "B35", "seenBy": "AA", "team2025": "Angels", "school": "Washington Elementary", "age": "LL-9", "coachKid": false}, {"id": 56, "first": "Hugh", "last": "Pierson", "group": "B35", "seenBy": "AA", "team2025": "Rays", "school": "John Muir Elementary", "age": "LL-9", "coachKid": false}, {"id": 57, "first": "Oscar", "last": "Schlegel", "group": "B35", "seenBy": "AA", "team2025": "Rays", "school": "Walden Center & School", "age": "LL-9", "coachKid": false}, {"id": 58, "first": "Breandan", "last": "Sheehan", "group": "B35", "seenBy": "AA", "team2025": "Angels", "school": "Peralta Elementary", "age": "LL-9", "coachKid": false}, {"id": 59, "first": "Jack", "last": "Tammen", "group": "B35", "seenBy": "AA", "team2025": "Angels", "school": "Peralta Elementary", "age": "LL-9", "coachKid": false}, {"id": 60, "first": "Isaac", "last": "Barajas", "group": "B36", "seenBy": "AA", "team2025": "", "school": "Other/None of the Above", "age": "LL-9", "coachKid": false}, {"id": 61, "first": "Desmond", "last": "Carman", "group": "B36", "seenBy": "AA", "team2025": "", "school": "Washington Elementary", "age": "LL-9", "coachKid": false}, {"id": 62, "first": "Saoirse", "last": "Fisher", "group": "B36", "seenBy": "AA", "team2025": "", "school": "Peralta Elementary", "age": "LL-8", "coachKid": false}, {"id": 63, "first": "Nikko", "last": "Ford", "group": "B36", "seenBy": "AA", "team2025": "", "school": "Redwood Heights Elementary", "age": "LL-9", "coachKid": false}, {"id": 64, "first": "Charlotte", "last": "Frankel", "group": "B36", "seenBy": "AA", "team2025": "", "school": "Thornhill Elementary", "age": "LL-9", "coachKid": false}, {"id": 65, "first": "Kassra", "last": "Kelly", "group": "B36", "seenBy": "AA", "team2025": "", "school": "St Paul's Episcopal", "age": "LL-10", "coachKid": false}, {"id": 66, "first": "Casper", "last": "Meiers", "group": "B36", "seenBy": "AA", "team2025": "Yankees", "school": "Glenview Elementary", "age": "LL-7", "coachKid": false}, {"id": 67, "first": "Franco", "last": "Munoz", "group": "B36", "seenBy": "AA", "team2025": "", "school": "Cleveland Elementary", "age": "LL-10", "coachKid": false}, {"id": 68, "first": "Massimo", "last": "Wharton", "group": "B36", "seenBy": "AA", "team2025": "", "school": "Glenview Elementary", "age": "LL-10", "coachKid": false}, {"id": 69, "first": "Olivia", "last": "Hubbard", "group": "B37", "seenBy": "AA", "team2025": "", "school": "Thornhill Elementary", "age": "LL-9", "coachKid": false}, {"id": 70, "first": "Omar'e", "last": "Jackson", "group": "B37", "seenBy": "AA", "team2025": "", "school": "Carl Munck Elementary", "age": "LL-9", "coachKid": false}, {"id": 71, "first": "Benjamin", "last": "Johnson", "group": "B37", "seenBy": "AA", "team2025": "", "school": "Thornhill Elementary", "age": "LL-9", "coachKid": false}, {"id": 72, "first": "Samuel", "last": "Robbins", "group": "B37", "seenBy": "AA", "team2025": "", "school": "Yu Ming Charter", "age": "LL-9", "coachKid": false}, {"id": 73, "first": "Samuel", "last": "Roberson 111", "group": "B37", "seenBy": "AA", "team2025": "", "school": "Northern Light Middle", "age": "LL-9", "coachKid": false}, {"id": 74, "first": "Esteban J", "last": "Sanchez", "group": "B37", "seenBy": "AA", "team2025": "", "school": "Melrose Leadership Academy", "age": "LL-9", "coachKid": false}, {"id": 75, "first": "Amari", "last": "Shah-Shakir", "group": "B37", "seenBy": "AA", "team2025": "", "school": "Hillcrest Elementary", "age": "LL-9", "coachKid": false}, {"id": 76, "first": "Shakti", "last": "Singh-Germick", "group": "B37", "seenBy": "AA", "team2025": "", "school": "Chabot Elementary", "age": "LL-9", "coachKid": false}, {"id": 77, "first": "Michael", "last": "Tatum", "group": "B37", "seenBy": "AA", "team2025": "", "school": "Sequoia Elementary", "age": "LL-9", "coachKid": false}, {"id": 78, "first": "Fletcher", "last": "Barrows", "group": "B38", "seenBy": "AA", "team2025": "Tigers", "school": "St. Theresa Catholic", "age": "LL-9", "coachKid": false}, {"id": 79, "first": "Harrison", "last": "Beverage", "group": "B38", "seenBy": "AA", "team2025": "Tigers", "school": "Corpus Christi", "age": "LL-9", "coachKid": true}, {"id": 80, "first": "Rowen", "last": "Deutsch", "group": "B38", "seenBy": "AA", "team2025": "Angels", "school": "Peralta Elementary", "age": "LL-8", "coachKid": false}, {"id": 81, "first": "Miles", "last": "Erickson", "group": "B38", "seenBy": "AA", "team2025": "Blue Jays", "school": "Chabot Elementary", "age": "LL-10", "coachKid": false}, {"id": 82, "first": "Walter", "last": "Erickson", "group": "B38", "seenBy": "AA", "team2025": "Blue Jays", "school": "Chabot Elementary", "age": "LL-10", "coachKid": false}, {"id": 83, "first": "Aaron", "last": "Isom", "group": "B38", "seenBy": "AA", "team2025": "Blue Jays", "school": "Redwood Heights Elementary", "age": "LL-9", "coachKid": false}, {"id": 84, "first": "Kiran", "last": "Ruth", "group": "B38", "seenBy": "AA", "team2025": "Red Sox", "school": "John Muir Elementary", "age": "LL-9", "coachKid": false}, {"id": 85, "first": "Amelia", "last": "Tonsing", "group": "B38", "seenBy": "AA", "team2025": "Cubs", "school": "Park Day", "age": "LL-10", "coachKid": true}, {"id": 86, "first": "Johnny", "last": "Wahlgren", "group": "B38", "seenBy": "AA", "team2025": "Rangers", "school": "Crocker Highlands Elementary", "age": "LL-9", "coachKid": false}, {"id": 87, "first": "Giannis", "last": "Wilson", "group": "B38", "seenBy": "AA", "team2025": "Red Sox", "school": "Crocker Highlands Elementary", "age": "LL-8", "coachKid": false}, {"id": 88, "first": "Osborne", "last": "Woody", "group": "B38", "seenBy": "AA", "team2025": "Tigers", "school": "Yu Ming Charter", "age": "LL-10", "coachKid": true}, {"id": 89, "first": "Elon", "last": "Choi", "group": "B39", "seenBy": "AA", "team2025": "Tigers", "school": "Yu Ming Charter", "age": "LL-9", "coachKid": false}, {"id": 90, "first": "Cole", "last": "Houghton", "group": "B39", "seenBy": "AA", "team2025": "Pirates", "school": "Hillcrest Elementary", "age": "LL-9", "coachKid": false}, {"id": 91, "first": "Mason", "last": "Houlberg", "group": "B39", "seenBy": "AA", "team2025": "Rockies", "school": "Thornhill Elementary", "age": "LL-9", "coachKid": false}, {"id": 92, "first": "Casen", "last": "Kim", "group": "B39", "seenBy": "AA", "team2025": "Yankees", "school": "Yu Ming Charter", "age": "LL-9", "coachKid": false}, {"id": 93, "first": "August", "last": "Linstrum", "group": "B39", "seenBy": "AA", "team2025": "Giants", "school": "Sequoia Elementary", "age": "LL-9", "coachKid": false}, {"id": 94, "first": "Ezra", "last": "Liu", "group": "B39", "seenBy": "AA", "team2025": "Tigers", "school": "Yu Ming Charter", "age": "LL-9", "coachKid": false}, {"id": 95, "first": "Asher", "last": "McEwan", "group": "B39", "seenBy": "AA", "team2025": "Rays", "school": "Other/None of the Above", "age": "LL-9", "coachKid": false}, {"id": 96, "first": "Apollo", "last": "Montagne", "group": "B39", "seenBy": "AA", "team2025": "Tigers", "school": "Yu Ming Charter", "age": "LL-9", "coachKid": false}, {"id": 97, "first": "Charlie", "last": "Rainin", "group": "B39", "seenBy": "AA", "team2025": "Rangers", "school": "Crocker Highlands Elementary", "age": "LL-9", "coachKid": false}, {"id": 98, "first": "Everett", "last": "Rieke", "group": "B39", "seenBy": "AA", "team2025": "Giants", "school": "Hillcrest Elementary", "age": "LL-9", "coachKid": false}, {"id": 99, "first": "Chase", "last": "Simmons", "group": "B39", "seenBy": "AA", "team2025": "Rays", "school": "Burckhalter Elementary", "age": "LL-9", "coachKid": false}, {"id": 100, "first": "Theodore", "last": "Bennett-Crump", "group": "B40", "seenBy": "AA", "team2025": "Mets", "school": "Black Pine Circle", "age": "LL-9", "coachKid": false}, {"id": 101, "first": "Calvin", "last": "Bowman", "group": "B40", "seenBy": "AA", "team2025": "Tigers", "school": "St. Theresa Catholic", "age": "LL-9", "coachKid": false}, {"id": 102, "first": "James", "last": "Butler", "group": "B40", "seenBy": "AA", "team2025": "Rangers", "school": "Crocker Highlands Elementary", "age": "LL-9", "coachKid": false}, {"id": 103, "first": "Milo", "last": "Connelly", "group": "B40", "seenBy": "AA", "team2025": "Blue Jays", "school": "Chabot Elementary", "age": "LL-9", "coachKid": false}, {"id": 104, "first": "Patrick", "last": "Faden", "group": "B40", "seenBy": "AA", "team2025": "Dbacks", "school": "Malcolm X Elementary", "age": "LL-9", "coachKid": false}, {"id": 105, "first": "Tristan", "last": "Fox", "group": "B40", "seenBy": "AA", "team2025": "Rangers", "school": "Crocker Highlands Elementary", "age": "LL-9", "coachKid": true}, {"id": 106, "first": "Wynnwood", "last": "Gillespie", "group": "B40", "seenBy": "AA", "team2025": "", "school": "Crocker Highlands Elementary", "age": "LL-9", "coachKid": false}, {"id": 107, "first": "Hudson", "last": "Henkel", "group": "B40", "seenBy": "AA", "team2025": "Mariners", "school": "Chabot Elementary", "age": "LL-9", "coachKid": false}, {"id": 108, "first": "Harrison", "last": "Jee", "group": "B40", "seenBy": "AA", "team2025": "Mariners", "school": "St. Theresa Catholic", "age": "LL-9", "coachKid": false}, {"id": 109, "first": "Zander", "last": "Larsen", "group": "B40", "seenBy": "AA", "team2025": "", "school": "Crocker Highlands Elementary", "age": "LL-9", "coachKid": false}, {"id": 110, "first": "Adam", "last": "Lesser", "group": "B40", "seenBy": "AA", "team2025": "Tigers", "school": "St. Theresa Catholic", "age": "LL-9", "coachKid": false}, {"id": 111, "first": "Glen", "last": "MIFFIN", "group": "B40", "seenBy": "AA", "team2025": "Mets", "school": "Cleveland Elementary", "age": "LL-9", "coachKid": false}, {"id": 112, "first": "Lincoln", "last": "Moore", "group": "B40", "seenBy": "AA", "team2025": "Tigers", "school": "Peralta Elementary", "age": "LL-9", "coachKid": false}, {"id": 113, "first": "Harlan", "last": "Preston", "group": "B40", "seenBy": "AA", "team2025": "Rangers", "school": "Greenleaf Elementary", "age": "LL-9", "coachKid": false}, {"id": 114, "first": "Henry", "last": "Steen", "group": "B40", "seenBy": "AA", "team2025": "Cubs", "school": "Joaquin Miller Elementary", "age": "LL-9", "coachKid": false}, {"id": 115, "first": "Nico", "last": "Turner", "group": "B40", "seenBy": "AA", "team2025": "White Sox", "school": "Crocker Highlands Elementary", "age": "LL-9", "coachKid": false}, {"id": 116, "first": "Orson", "last": "Van Holtz", "group": "B40", "seenBy": "AA", "team2025": "Yankees", "school": "Other/None of the Above", "age": "LL-9", "coachKid": false}, {"id": 117, "first": "Parker", "last": "White", "group": "B40", "seenBy": "AA", "team2025": "Red Sox", "school": "Thornhill Elementary", "age": "LL-9", "coachKid": false}, {"id": 254, "first": "Jake", "last": "Herrera", "group": "C58", "seenBy": "AA-AAA", "team2025": "Rays", "school": "Redwood Heights Elementary", "age": "LL-10", "coachKid": false}, {"id": 255, "first": "Irving", "last": "Howells", "group": "C58", "seenBy": "AA-AAA", "team2025": "White Sox", "school": "St Paul's Episcopal", "age": "LL-10", "coachKid": false}, {"id": 256, "first": "Benjamin", "last": "Lopatto", "group": "C58", "seenBy": "AA-AAA", "team2025": "Blue Jays", "school": "Bentley School Hiller", "age": "LL-9", "coachKid": false}, {"id": 257, "first": "Dylan", "last": "O'Henley", "group": "C58", "seenBy": "AA-AAA", "team2025": "Pirates", "school": "Crocker Highlands Elementary", "age": "LL-10", "coachKid": false}, {"id": 258, "first": "Dylan", "last": "Reese", "group": "C58", "seenBy": "AA-AAA", "team2025": "Padres", "school": "Redwood Day", "age": "LL-10", "coachKid": false}, {"id": 259, "first": "Atlas", "last": "Romine", "group": "C58", "seenBy": "AA-AAA", "team2025": "Pirates", "school": "Glenview Elementary", "age": "LL-10", "coachKid": true}, {"id": 260, "first": "Lev", "last": "Ryan", "group": "C58", "seenBy": "AA-AAA", "team2025": "Fox", "school": "Crocker Highlands Elementary", "age": "LL-10", "coachKid": false}, {"id": 118, "first": "Lucas", "last": "Dobson", "group": "C60", "seenBy": "AA", "team2025": "Mets", "school": "Corpus Christi", "age": "LL-9", "coachKid": false}, {"id": 119, "first": "Sasha", "last": "Doerig-Krugman", "group": "C60", "seenBy": "AA", "team2025": "Rays", "school": "Redwood Heights Elementary", "age": "LL-9", "coachKid": false}, {"id": 120, "first": "Everett", "last": "Hanowsky", "group": "C60", "seenBy": "AA", "team2025": "Angels", "school": "Peralta Elementary", "age": "LL-9", "coachKid": false}, {"id": 121, "first": "Max", "last": "Korn", "group": "C60", "seenBy": "AA", "team2025": "", "school": "Emerson Elementary (Oakland)", "age": "LL-10", "coachKid": false}, {"id": 122, "first": "Joseph", "last": "Lynch-Whalen", "group": "C60", "seenBy": "AA", "team2025": "Rangers", "school": "Crocker Highlands Elementary", "age": "LL-9", "coachKid": false}, {"id": 123, "first": "George", "last": "White", "group": "C60", "seenBy": "AA", "team2025": "Rockies", "school": "Other/None of the Above", "age": "LL-9", "coachKid": false}, {"id": 124, "first": "Eizo", "last": "Yagi", "group": "C60", "seenBy": "AA", "team2025": "Rays", "school": "Redwood Heights Elementary", "age": "LL-8", "coachKid": false}];
+
+    const GROUPS = [...new Set(PLAYERS.map(p => p.group))].sort();
+    const STORAGE_KEY = 'aa_tryout_evals_2026';
+
+    function TryoutEvalApp() {
+      const [ratings, setRatings] = useState({});
+      const [notes, setNotes] = useState({});
+      const [attitudes, setAttitudes] = useState({});
+      const [activeGroup, setActiveGroup] = useState(GROUPS[0]);
+      const [searchTerm, setSearchTerm] = useState('');
+      const [showExport, setShowExport] = useState(false);
+
+      useEffect(() => {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const data = JSON.parse(saved);
+          setRatings(data.ratings || {});
+          setNotes(data.notes || {});
+          setAttitudes(data.attitudes || {});
+        }
+      }, []);
+
+      useEffect(() => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ratings, notes, attitudes }));
+      }, [ratings, notes, attitudes]);
+
+      const setRating = (playerId, skill, value) => {
+        setRatings(prev => ({ ...prev, [playerId]: { ...prev[playerId], [skill]: value } }));
+      };
+
+      const setNote = (playerId, note) => {
+        setNotes(prev => ({ ...prev, [playerId]: note }));
+      };
+
+      const setAttitude = (playerId, value) => {
+        setAttitudes(prev => ({ ...prev, [playerId]: value }));
+      };
+
+      const filteredPlayers = PLAYERS.filter(p => {
+        const matchesGroup = activeGroup === 'ALL' || p.group === activeGroup;
+        const matchesSearch = searchTerm === '' || `${p.first} ${p.last}`.toLowerCase().includes(searchTerm.toLowerCase());
+        return matchesGroup && matchesSearch;
+      });
+
+      const exportLeagueCSV = () => {
+        const headers = ['ID', 'First', 'Last', 'Group', 'Hit', 'Throw', 'Field'];
+        const rows = PLAYERS.map(p => {
+          const r = ratings[p.id] || {};
+          return [p.id, p.first, p.last, p.group, r.hit || '', r.throw || '', r.field || ''];
+        });
+        const csv = [headers, ...rows].map(row => row.join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'AA_League_Scores.csv';
+        a.click();
+      };
+
+      const exportBackup = () => {
+        const backup = { exportDate: new Date().toISOString(), ratings, notes, attitudes };
+        const json = JSON.stringify(backup, null, 2);
+        const blob = new Blob([json], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `AA_Tryout_Backup_${new Date().toISOString().split('T')[0]}.json`;
+        a.click();
+      };
+
+      const importBackup = (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const data = JSON.parse(e.target.result);
+            if (data.ratings) setRatings(prev => ({ ...prev, ...data.ratings }));
+            if (data.notes) setNotes(prev => ({ ...prev, ...data.notes }));
+            if (data.attitudes) setAttitudes(prev => ({ ...prev, ...data.attitudes }));
+            alert('Backup imported successfully!');
+          } catch (err) {
+            alert('Error importing backup: ' + err.message);
+          }
+        };
+        reader.readAsText(file);
+      };
+
+      const getProgress = () => {
+        const total = PLAYERS.length;
+        const rated = PLAYERS.filter(p => {
+          const r = ratings[p.id];
+          return r && r.hit && r.throw && r.field;
+        }).length;
+        return { rated, total, pct: Math.round((rated / total) * 100) };
+      };
+
+      const progress = getProgress();
+
+      const RatingButton = ({ playerId, skill, value }) => {
+        const current = ratings[playerId]?.[skill];
+        const isSelected = current === value;
+        return (
+          <button
+            onClick={() => setRating(playerId, skill, value)}
+            className={`w-9 h-9 rounded-full font-bold text-sm transition-all ${isSelected ? 'bg-blue-600 text-white scale-110 shadow-lg' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}`}
+          >
+            {value}
+          </button>
+        );
+      };
+
+      const AttitudeToggle = ({ playerId }) => {
+        const current = attitudes[playerId];
+        return (
+          <div className="flex items-center gap-1">
+            <span className="text-sm font-medium w-14">Attitude</span>
+            <button
+              onClick={() => setAttitude(playerId, current === '+' ? null : '+')}
+              className={`w-10 h-9 rounded-l-full font-bold text-lg transition-all ${current === '+' ? 'bg-green-500 text-white scale-105' : 'bg-gray-200 text-gray-500 hover:bg-gray-300'}`}
+            >+</button>
+            <button
+              onClick={() => setAttitude(playerId, current === '-' ? null : '-')}
+              className={`w-10 h-9 rounded-r-full font-bold text-lg transition-all ${current === '-' ? 'bg-red-500 text-white scale-105' : 'bg-gray-200 text-gray-500 hover:bg-gray-300'}`}
+            >−</button>
+          </div>
+        );
+      };
+
+      const PlayerCard = ({ player }) => {
+        const r = ratings[player.id] || {};
+        const isComplete = r.hit && r.throw && r.field;
+        const att = attitudes[player.id];
+        
+        return (
+          <div className={`p-3 mb-2 rounded-lg border-2 ${player.coachKid ? 'bg-green-50 border-green-300' : isComplete ? 'bg-blue-50 border-blue-200' : 'bg-white border-gray-200'}`}>
+            <div className="flex justify-between items-start mb-2">
+              <div>
+                <div className="font-bold text-lg">
+                  {player.first} {player.last}
+                  {player.coachKid && <span className="ml-2 text-xs bg-green-500 text-white px-2 py-0.5 rounded">COACH KID</span>}
+                  {att === '+' && <span className="ml-2 text-green-600 font-bold">👍</span>}
+                  {att === '-' && <span className="ml-2 text-red-600 font-bold">👎</span>}
+                </div>
+                <div className="text-xs text-gray-500">#{player.id} • {player.team2025 || 'New'} • {player.age}</div>
+              </div>
+              {isComplete && <span className="text-green-500 text-xl">✓</span>}
+            </div>
+            
+            <div className="space-y-2">
+              {['hit', 'throw', 'field'].map(skill => (
+                <div key={skill} className="flex items-center gap-2">
+                  <span className="w-14 text-sm font-medium capitalize">{skill}</span>
+                  <div className="flex gap-1">
+                    {[1, 2, 3, 4, 5].map(v => <RatingButton key={v} playerId={player.id} skill={skill} value={v} />)}
+                  </div>
+                </div>
+              ))}
+              <AttitudeToggle playerId={player.id} />
+            </div>
+            
+            <input
+              type="text"
+              placeholder="Notes (for your eyes only)"
+              value={notes[player.id] || ''}
+              onChange={e => setNote(player.id, e.target.value)}
+              className="w-full mt-2 p-2 text-sm border rounded bg-gray-50"
+            />
+          </div>
+        );
+      };
+
+      return (
+        <div className="min-h-screen bg-gray-100">
+          <div className="bg-blue-700 text-white p-4 sticky top-0 z-10 shadow-lg">
+            <div className="flex justify-between items-center mb-2">
+              <h1 className="text-xl font-bold">AA Tryout Evals</h1>
+              <button onClick={() => setShowExport(!showExport)} className="bg-white text-blue-700 px-3 py-1 rounded font-bold text-sm">Export</button>
+            </div>
+            
+            <div className="mb-2">
+              <div className="flex justify-between text-sm mb-1">
+                <span>Progress: {progress.rated}/{progress.total}</span>
+                <span>{progress.pct}%</span>
+              </div>
+              <div className="h-2 bg-blue-900 rounded-full overflow-hidden">
+                <div className="h-full bg-green-400 transition-all" style={{ width: `${progress.pct}%` }} />
+              </div>
+            </div>
+            
+            <input
+              type="text"
+              placeholder="Search by name..."
+              value={searchTerm}
+              onChange={e => setSearchTerm(e.target.value)}
+              className="w-full p-2 rounded text-black text-sm"
+            />
+          </div>
+          
+          <div className="bg-white border-b sticky top-32 z-10 overflow-x-auto">
+            <div className="flex p-2 gap-1">
+              <button
+                onClick={() => setActiveGroup('ALL')}
+                className={`px-3 py-1 rounded text-sm font-medium whitespace-nowrap ${activeGroup === 'ALL' ? 'bg-blue-600 text-white' : 'bg-gray-200'}`}
+              >ALL</button>
+              {GROUPS.map(g => (
+                <button
+                  key={g}
+                  onClick={() => setActiveGroup(g)}
+                  className={`px-3 py-1 rounded text-sm font-medium whitespace-nowrap ${activeGroup === g ? 'bg-blue-600 text-white' : 'bg-gray-200'}`}
+                >{g}</button>
+              ))}
+            </div>
+          </div>
+          
+          {showExport && (
+            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+              <div className="bg-white rounded-lg p-6 max-w-md w-full">
+                <h2 className="text-xl font-bold mb-4">Export & Backup</h2>
+                
+                <div className="space-y-4">
+                  <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                    <h3 className="font-bold text-green-800 mb-1">📊 Export for League</h3>
+                    <p className="text-sm text-gray-600 mb-2">CSV with Hit, Throw, Field only. This is what you submit to the league.</p>
+                    <button onClick={exportLeagueCSV} className="w-full bg-green-600 text-white py-2 rounded font-bold">Download League CSV</button>
+                  </div>
+                  
+                  <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                    <h3 className="font-bold text-blue-800 mb-1">💾 Full Backup</h3>
+                    <p className="text-sm text-gray-600 mb-2">JSON with everything: scores, attitude, notes. For merging devices or safekeeping.</p>
+                    <button onClick={exportBackup} className="w-full bg-blue-600 text-white py-2 rounded font-bold">Download Backup JSON</button>
+                  </div>
+                  
+                  <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    <h3 className="font-bold text-gray-800 mb-1">📥 Import Backup</h3>
+                    <p className="text-sm text-gray-600 mb-2">Load a backup file. Will merge with existing data.</p>
+                    <label className="block">
+                      <span className="w-full bg-gray-600 text-white py-2 rounded font-bold block text-center cursor-pointer">Choose File to Import</span>
+                      <input type="file" accept=".json" onChange={importBackup} className="hidden" />
+                    </label>
+                  </div>
+                </div>
+                
+                <button onClick={() => setShowExport(false)} className="w-full mt-4 bg-gray-300 py-2 rounded font-bold">Close</button>
+              </div>
+            </div>
+          )}
+          
+          <div className="p-3">
+            <div className="text-sm text-gray-500 mb-2">
+              Showing {filteredPlayers.length} players{activeGroup !== 'ALL' && ` in ${activeGroup}`}
+            </div>
+            {filteredPlayers.map(p => <PlayerCard key={p.id} player={p} />)}
+          </div>
+          
+          <div className="p-4 bg-gray-200 text-sm">
+            <div className="font-bold mb-1">Legend:</div>
+            <div className="flex gap-4 flex-wrap">
+              <span className="flex items-center gap-1"><span className="w-4 h-4 bg-green-100 border-2 border-green-300 rounded"></span> Coach's Kid</span>
+              <span className="flex items-center gap-1"><span className="w-4 h-4 bg-blue-100 border-2 border-blue-200 rounded"></span> Complete</span>
+              <span className="flex items-center gap-1">👍 Good attitude</span>
+              <span className="flex items-center gap-1">👎 Attitude concern</span>
+            </div>
+            <div className="mt-2 text-xs text-gray-500">Ratings: 1 = Low, 5 = High | Attitude is for your draft strategy only (not shared with league)</div>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<TryoutEvalApp />);
+  </script>
+</body>
+</html>
